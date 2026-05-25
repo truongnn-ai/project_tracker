@@ -43,7 +43,7 @@ async function runDigestJob(): Promise<void> {
   }
 }
 
-async function composeAndSendDigest(
+export async function composeAndSendDigest(
   user: { id: string; email: string; name: string },
   workspace: { id: string; name: string },
   member: { id: string; lastDigestAt: Date | null }
