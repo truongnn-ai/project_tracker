@@ -12,13 +12,13 @@ import {
   DragEndEvent,
 } from "@dnd-kit/core";
 import { TaskCard } from "./TaskCard";
-import { TaskStatus } from "@/types";
+import { TaskStatus, TaskPriority } from "@/types";
 
 interface Task {
   id: string;
   title: string;
   status: TaskStatus;
-  priority: string;
+  priority: TaskPriority;
   assignee?: { name: string } | null;
   dueDate?: string | null;
 }

@@ -1,4 +1,5 @@
 import { NextRequest } from "next/server";
+import { TaskStatus } from "@prisma/client";
 import { z } from "zod";
 import { prisma } from "@/lib/prisma";
 import { requireMember, jsonResponse, errorResponse } from "@/lib/api";
@@ -33,7 +34,7 @@ export async function GET(
   const tasks = await prisma.task.findMany({
     where: {
       projectId: params.id,
-      ...(status ? { status } : {}),
+      ...(status ? { status: status as TaskStatus } : {}),
     },
     include: {
       assignee: { select: { id: true, name: true } },

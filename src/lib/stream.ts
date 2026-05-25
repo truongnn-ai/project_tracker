@@ -24,12 +24,12 @@ export function broadcast(workspaceId: string, event: string, data: unknown): vo
 
   const message = `event: ${event}\ndata: ${JSON.stringify(data)}\n\n`;
 
-  for (const client of clients) {
+  Array.from(clients).forEach((client) => {
     try {
       client.controller.enqueue(message);
     } catch {
       // Client disconnected
       clients.delete(client);
     }
-  }
+  });
 }

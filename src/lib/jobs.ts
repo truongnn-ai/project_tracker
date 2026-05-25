@@ -61,7 +61,7 @@ export async function composeAndSendDigest(
     select: { taskId: true },
     distinct: ["taskId"],
   });
-  const allTaskIds = [...new Set([...taskIds, ...commentedTaskIds.map((c) => c.taskId)])];
+  const allTaskIds = Array.from(new Set([...taskIds, ...commentedTaskIds.map((c) => c.taskId)]));
 
   const newComments = await prisma.comment.findMany({
     where: {
